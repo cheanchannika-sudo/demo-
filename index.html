@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Kénz hair care products, including shampoo, conditioner, and hair scrub.">
+  <title>Kénz | Hair Care & Beauty</title>
+
+  <style>
+    :root {
+      --coral: #f28c78;
+      --peach: #ffd8bd;
+      --cream: #fff8ef;
+      --mint: #c5e5d0;
+      --green: #527d65;
+      --brown: #493b38;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* NAVIGATION */
+    header {
+      background: var(--white);
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--green);
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--coral);
+    }
+
+    .cart-button {
+      border: none;
+      background: var(--coral);
+      color: white;
+      padding: 10px 17px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 27px;
+      color: var(--brown);
+    }
+
+    /* GENERAL */
+    section {
+      padding: 75px 8%;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #786d67;
+    }
+
+    .primary-button {
+      display: inline-block;
+      background: var(--coral);
+      color: white;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .primary-button:hover {
+      background: var(--green);
+      transform: translateY(-3px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 570px;
+      background: linear-gradient(100deg, #fff0df, #f9cbb8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 70px 8%;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .hero-content .small-title {
+      color: var(--green);
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      margin-bottom: 25px;
+      color: #665b55;
+    }
+
+    .hero-image {
+      width: 48%;
+      max-width: 530px;
+      height: 400px;
+      border-radius: 45% 45% 20px 20px;
+      object-fit: cover;
+    }
+
+    /* ABOUT */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      background: white;
+    }
+
+    .about img {
+      width: 45%;
+      height: 350px;
+      border-radius: 20px;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-content h2 {
+      font-size: 34px;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      margin-bottom: 15px;
+      color: #716660;
+    }
+
+    /* BRAND VALUES */
+    .values {
+      background: var(--mint);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .value-card {
+      background: white;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 18px;
+    }
+
+    .value-card .emoji {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .value-card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      background: var(--cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .product-card img {
+      height: 260px;
+      background: var(--peach);
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #766b65;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--coral);
+      margin-bottom: 15px;
+    }
+
+    .product-info button {
+      width: 100%;
+    }
+
+    /* ROUTINE */
+    .routine {
+      background: #ffeadb;
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .routine-card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .step-number {
+      background: var(--coral);
+      color: white;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .routine-card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      background: white;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--cream);
+      padding: 25px;
+      border-radius: 16px;
+    }
+
+    .stars {
+      color: #e9a43a;
+      margin-bottom: 10px;
+    }
+
+    .review-card p {
+      margin-bottom: 15px;
+      color: #716660;
+    }
+
+    .review-card small {
+      font-weight: bold;
+    }
+
+    .demo-note {
+      text-align: center;
+      color: #8b7770;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* FAQ */
+    .faq {
+      background: var(--mint);
+    }
+
+    .faq-container {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 18px;
+      background: white;
+      border: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--brown);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 18px;
+      color: #716660;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--cream);
+    }
+
+    .contact-container {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #e4d8ce;
+      border-radius: 9px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .contact-container textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-container button {
+      width: 100%;
+    }
+
+    /* CART */
+    .cart-panel {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: min(380px, 100%);
+      height: 100vh;
+      background: white;
+      z-index: 200;
+      padding: 25px;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+      transition: 0.3s;
+      overflow-y: auto;
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .close-cart {
+      border: none;
+      background: none;
+      font-size: 28px;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+    }
+
+    .cart-item p {
+      font-weight: bold;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      width: 27px;
+      height: 27px;
+      border: none;
+      background: var(--peach);
+      border-radius: 5px;
+    }
+
+    .cart-total {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 25px 0;
+    }
+
+    .cart-panel .primary-button {
+      width: 100%;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 35px 8%;
+    }
+
+    footer .logo {
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 14px;
+      margin: 6px 0;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-image {
+        width: 80%;
+      }
+
+      .product-grid,
+      .routine-grid,
+      .review-grid,
+      .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about {
+        flex-direction: column;
+      }
+
+      .about img {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 280px;
+      }
+
+      .product-grid,
+      .routine-grid,
+      .review-grid,
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .contact-container {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <a href="#home" class="logo">KÉNZ.</a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open navigation menu">☰</button>
+
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#routine">Hair Routine</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-button" onclick="toggleCart()">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="small-title">WELCOME TO KÉNZ</p>
+      <h1>Give Your Hair the Care It Deserves.</h1>
+      <p>
+        Discover a simple hair-care routine with Kénz.
+        Explore our shampoo, conditioner, and hair scrub collection.
+      </p>
+      <a href="#products" class="primary-button">Explore Products</a>
+    </div>
+
+    <img
+      class="hero-image"
+      src="https://images.openai.com/static-rsc-4/2GohcphmLnpU1EtoHrzuQhk5NyR8HRqlVbJ4aIr-Nv1dqpbecCB8iiDPaF_uynvcKma_n76Jc58vDCeoQnYDSdzDMvhMCewlnZEUGPZVxAEmRbeVnYadnQT9277plEul8fSWmvBrx293-H0EkR-TnY45r1JT4O23jUJW_XAx38ktPUht0RLLoSsFkBDwOPd_?purpose=fullsize"
+      alt="Hair care and beauty products"
+    >
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <img
+      src="https://images.openai.com/static-rsc-4/ADY5iQTo2fNrvERl-kGji1N60o8EwJSamJCnPdOLPdEmJAWiIzcupFyxny9TWrKJUWPfNR03-dzaol2QjQHEE6cK44xM7NvN9_UqYQySYdSPyjgDNlf90u7iwy_acQRtm89M4SxVhi685AOc6-hJhbZc3Czac2OSAJolK4GZKXY-1wbPG_W7sMXW-RnELGVB?purpose=fullsize"
+      alt="Hair and beauty care products"
+    >
+
+    <div class="about-content">
+      <h2>About Kénz</h2>
+      <p>
+        Kénz is a hair-care brand presented through a collection
+        of products designed for everyday hair-care routines.
+      </p>
+      <p>
+        Our website introduces three product categories:
+        shampoo, conditioner, and hair scrub. Customers can explore
+        product information and learn how to build a simple routine.
+      </p>
+      <p>
+        Discover the collection and find the products that suit
+        your personal hair-care needs.
+      </p>
+      <a href="#products" class="primary-button">Discover More</a>
+    </div>
+  </section>
+
+  <!-- BRAND VALUES -->
+  <section class="values">
+    <div class="section-heading">
+      <h2>Explore Kénz</h2>
+      <p>A simple way to explore your hair-care routine.</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="emoji">🧴</div>
+        <h3>Product Collection</h3>
+        <p>Explore shampoo, conditioner, and hair scrub.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="emoji">✨</div>
+        <h3>Easy Routine</h3>
+        <p>Learn the basic steps of a hair-care routine.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="emoji">💗</div>
+        <h3>Self Care</h3>
+        <p>Make time for your personal hair-care routine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-heading">
+      <h2>Our Products</h2>
+      <p>Explore the Kénz hair-care collection.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- SHAMPOO -->
+      <div class="product-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/1KgMsnWG74XMtAYBkRtP9A7oc5r58NWm_8xXMyJKKkjYFfI4sQkT3KUxwwzt2WXLs-lo_NjgMMzmM1YpnuaPLqq93JQaQvja6EK2Hxw0Bhmpp_txwfZg8XZRmSuIad6pWUU5zlS7OxYJzXaRtMyxr2OMvqflhXyD6k4yhJhRPUIVmvRdBSqX-DK_J3b383Vl?purpose=fullsize"
+          alt="Kénz shampoo product placeholder"
+          loading="lazy"
+        >
+
+        <div class="product-info">
+          <h3>Kénz Shampoo</h3>
+          <p>
+            <strong>Purpose:</strong> Shampoo is used to cleanse
+            the hair and scalp.
+          </p>
+          <p>
+            <strong>How to use:</strong> Wet your hair, apply an
+            appropriate amount, gently massage, and rinse thoroughly.
+          </p>
+          <p class="product-price">$11.50</p>
+          <button class="primary-button"
+            onclick="addToCart('Kénz Shampoo', 11.50)">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- CONDITIONER -->
+      <div class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85"
+          alt="Kénz conditioner product placeholder"
+          loading="lazy"
+        >
+
+        <div class="product-info">
+          <h3>Kénz Conditioner</h3>
+          <p>
+            <strong>Purpose:</strong> Conditioner helps make hair
+            feel softer and easier to manage.
+          </p>
+          <p>
+            <strong>How to use:</strong> After shampooing, apply
+            to the lengths and ends of your hair, then rinse.
+          </p>
+          <p class="product-price">$10.00</p>
+          <button class="primary-button"
+            onclick="addToCart('Kénz Conditioner', 10.00)">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- SCRUB -->
+      <div class="product-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/Xdf73xGn24wasCiqzNpLRhtjra90rNuzoJd2Y1EIE-1-oBjlHIOIjPgj9ZXrrqdvN4i4IFPXxfaq_mj9yY5rrPCr99l6B78QruEwCdbi6eHrbiSk1qt8UtnIXyxeDsxT718W0fMRTKX2OHxfiA4Tl7ZJYjQgcUCDttS-silQ1ucV0ZQ_Z8yrx8TM2KMrqsSC?purpose=fullsize"
+          alt="Kénz hair scrub product placeholder"
+          loading="lazy"
+        >
+
+        <div class="product-info">
+          <h3>Kénz Hair Scrub</h3>
+          <p>
+            <strong>Purpose:</strong> A scalp scrub is designed
+            to help exfoliate the scalp.
+          </p>
+          <p>
+            <strong>How to use:</strong> Follow the instructions
+            on the product packaging. Avoid scrubbing harshly.
+          </p>
+          <p class="product-price">$12.50</p>
+          <button class="primary-button"
+            onclick="addToCart('Kénz Hair Scrub', 12.50)">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HAIR ROUTINE -->
+  <section class="routine" id="routine">
+    <div class="section-heading">
+      <h2>Your Hair Care Routine</h2>
+      <p>Three simple steps to understand the basic routine.</p>
+    </div>
+
+    <div class="routine-grid">
+      <div class="routine-card">
+        <div class="step-number">1</div>
+        <h3>Cleanse</h3>
+        <p>Use shampoo to clean your hair and scalp.</p>
+      </div>
+
+      <div class="routine-card">
+        <div class="step-number">2</div>
+        <h3>Condition</h3>
+        <p>Apply conditioner to the lengths and ends of your hair.</p>
+      </div>
+
+      <div class="routine-card">
+        <div class="step-number">3</div>
+        <h3>Exfoliate</h3>
+        <p>Use a scalp scrub according to its product instructions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <div class="section-heading">
+      <h2>Customer Reviews</h2>
+      <p>Example review layout for the website.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"I enjoy exploring the products and learning about the routine."</p>
+        <small>Example Customer 1</small>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The website makes it easy to see the product prices."</p>
+        <small>Example Customer 2</small>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"I like the simple design and product information."</p>
+        <small>Example Customer 3</small>
+      </div>
+    </div>
+
+    <p class="demo-note">
+      Note: These are sample reviews for demonstration, not verified customer testimonials.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-heading">
+      <h2>Frequently Asked Questions</h2>
+      <p>Some helpful information about the products.</p>
+    </div>
+
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What products does Kénz offer?
+          <span>＋</span>
+        </button>
+        <div class="faq-answer">
+          This website presents three products: shampoo,
+          conditioner, and hair scrub.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How much does the shampoo cost?
+          <span>＋</span>
+        </button>
+        <div class="faq-answer">
+          The shampoo is listed at $11.50.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How much does the conditioner cost?
+          <span>＋</span>
+        </button>
+        <div class="faq-answer">
+          The conditioner is listed at $10.00.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How much does the hair scrub cost?
+          <span>＋</span>
+        </button>
+        <div class="faq-answer">
+          The hair scrub is listed at $12.50.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-heading">
+      <h2>Contact Us</h2>
+      <p>Have a question? Send us a message.</p>
+    </div>
+
+    <form class="contact-container" id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Write your message..." required></textarea>
+      <button type="submit" class="primary-button">Send Message</button>
+    </form>
+  </section>
+
+  <!-- SHOPPING CART -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">×</button>
+    </div>
+
+    <div id="cartItems">
+      <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+      Total: $<span id="cartTotal">0.00</span>
+    </div>
+
+    <button class="primary-button" onclick="checkout()">
+      Checkout
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">KÉNZ.</div>
+    <p>Explore your hair-care routine with Kénz.</p>
+    <p>© 2026 Kénz. Website project demonstration.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // MOBILE MENU
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", function() {
+      navigation.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#navigation a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navigation.classList.remove("active");
+      });
+    });
+
+    // FAQ
+    document.querySelectorAll(".faq-question").forEach(function(button) {
+      button.addEventListener("click", function() {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+
+        const symbol = button.querySelector("span");
+        symbol.textContent = item.classList.contains("active") ? "−" : "＋";
+      });
+    });
+
+    // SHOPPING CART
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      updateCart();
+      alert(name + " added to your cart!");
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+      let count = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+      }
+
+      cart.forEach(function(item, index) {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <p>${item.name}</p>
+            <span>$${item.price.toFixed(2)} each</span>
+
+            <div class="quantity-controls">
+              <button onclick="changeQuantity(${index}, -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${index}, 1)">＋</button>
+              <button onclick="removeItem(${index})">Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      cartCount.textContent = count;
+      cartTotal.textContent = total.toFixed(2);
+    }
+
+    function changeQuantity(index, amount) {
+      cart[index].quantity += amount;
+
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function toggleCart() {
+      document.getElementById("cartPanel").classList.toggle("open");
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty. Please add a product first.");
+        return;
+      }
+
+      alert("This is a demo checkout. No real payment has been made.");
+    }
+
+    // CONTACT FORM
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Thank you for your message! This demo form does not send messages to a server.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
